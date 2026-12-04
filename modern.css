@@ -175,3 +175,35 @@ body { background:var(--paper); color:var(--ink); font:400 15px/1.7 var(--sans);
 @media(max-width:900px){.serenity-hero-inner{min-height:580px;gap:0;grid-template-columns:1.12fr .88fr}.serenity-hero h1{font-size:clamp(48px,7vw,68px)}.serenity-hero-art svg{width:128%}}
 @media(max-width:680px){.serenity-hero-inner{min-height:0;grid-template-columns:1fr;padding-block:50px 12px;gap:0}.serenity-hero h1{font-size:clamp(45px,10.5vw,68px);text-wrap:initial;margin-bottom:20px}.serenity-hero-kicker{margin-bottom:19px;font-size:9px}.serenity-hero-lead{margin-bottom:22px}.serenity-hero-actions{gap:14px}.serenity-hero-art svg{width:min(104%,440px);margin:-8px 0 0}.serenity-hero-art{overflow:visible}}
 @media(max-width:350px){.serenity-hero h1{font-size:42px}.serenity-hero-actions{gap:8px}}
+
+
+/* Nursing outlook: editorial figures, human-centred care and primary-source links. */
+.nursing-outlook{padding:76px 0 64px;border-bottom:1px solid var(--line)}
+.outlook-intro{max-width:780px;margin-bottom:32px}
+.nursing-outlook h2{font:400 clamp(38px,5vw,65px)/1.07 var(--serif);letter-spacing:-.045em;margin:0 0 18px}
+.outlook-intro>p:last-child{font-size:17px;color:var(--muted);max-width:650px;margin:0}
+.outlook-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.outlook-stat{padding:26px 20px;min-width:0;border-right:1px solid var(--line)}
+.outlook-stat:last-child{border-right:0}
+.outlook-stat .eyebrow{letter-spacing:.11em}
+.outlook-number{display:block;color:var(--primary);font:400 clamp(29px,3.8vw,52px)/1.05 var(--serif);letter-spacing:-.05em;white-space:nowrap;margin:15px 0}
+.outlook-stat>p:last-child{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
+.outlook-human{margin-top:24px;padding:clamp(23px,4vw,48px);display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:32px;border-radius:16px;background:#111b16;color:#f0f3eb}
+.outlook-human .eyebrow{color:#a7b9aa}
+.outlook-human h3{font:400 clamp(30px,3.7vw,47px)/1.1 var(--serif);letter-spacing:-.035em;margin:0 0 18px}
+.outlook-human p:not(.eyebrow){color:#c3d0c4;max-width:690px;line-height:1.7}
+.outlook-human .outlook-caveat{font-size:12px}
+.outlook-human .button{margin-top:8px;background:#e8eee5;color:#18251b;border-color:#e8eee5}
+.outlook-human .button:hover{background:#fff;color:#18251b}
+.outlook-ecg{color:#a2c2a4;min-width:0;text-align:center}
+.outlook-ecg svg{width:100%;height:auto;display:block}
+.outlook-ecg .ecg-grid{stroke:#344e3a;stroke-width:.7;fill:none;opacity:.65}
+.outlook-ecg .ecg-trace{stroke:#b6dfba;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 6px #9cdda5)}
+.outlook-ecg span{font-size:10px;letter-spacing:.2em}
+.outlook-sources{font-size:12px;color:var(--muted);max-width:1000px;padding-top:20px}
+.outlook-sources p{margin:4px 0 8px}
+.outlook-source-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.outlook-source-links a{text-decoration:underline;text-underline-offset:4px;color:var(--primary)}
+.serenity-hero-art svg{width:126%;max-width:820px}
+@media(max-width:900px){.outlook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.outlook-stat:nth-child(2){border-right:0}.outlook-stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.serenity-hero-art svg{width:130%}}
+@media(max-width:680px){.nursing-outlook{padding:42px 0}.outlook-stat{padding:19px 13px}.outlook-stat .eyebrow{font-size:9px}.outlook-number{font-size:clamp(26px,7vw,40px)}.outlook-human{grid-template-columns:1fr;gap:20px}.outlook-ecg{max-width:340px;width:100%;margin:auto}.serenity-hero-art svg{width:min(112%,480px)}}
