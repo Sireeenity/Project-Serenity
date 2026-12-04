@@ -1,4 +1,8 @@
-/* Public content only. Full member articles belong on a protected server. */
+/* Public content only. Full member articles belong on a protected server.
+   ARCHIVE: three volumes. Each chapter is [id, title, summary].
+   JOURNAL_TOPICS: [id, title, summary].
+   TERMS: [short form, German, English, category, example sentence].
+   CHAPTER_OUTLINES: bullet lists keyed by chapter id. STUDY_MATERIALS: shop items. */
 window.ARCHIVE = [
   {
     "id": "germany",

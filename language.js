@@ -465,58 +465,131 @@ const dictionary = {
   "Documentation language": "Sprache der Dokumentation",
   "Writing exercises": "Schreibübungen"
 };
-let language='en';
-try { if(localStorage.getItem('serenity-language')==='de') language='de'; } catch {}
-const root=document.documentElement;
-const originals=new WeakMap();
-const attrOriginals=new WeakMap();
-const t = s => {
-  const key=s.trim();
-  if(Object.hasOwn(dictionary,key)) return s.replace(key,dictionary[key]);
-  let out=key;
-  out=out.replace(/^([0-9]+) planned study materials$/, '$1 geplante Lernmaterialien').replace(/^([0-9]+) terms found$/, '$1 Begriffe gefunden').replace(/^([0-9]+) nursing chapters found$/, '$1 Pflegekapitel gefunden').replace(/^([0-9]+) chapters found$/, '$1 Kapitel gefunden').replace(/^([0-9]+) chapters planned$/, '$1 geplante Kapitel').replace(/^\/ Step ([0-9]+) of 5$/, '/ Schritt $1 von 5').replace(/^STEP (\d+) · /,'SCHRITT $1 · ').replace(/^SERENITY STUDY SERIES \//,'SERENITY-LERNREIHE /');
-  if(key.endsWith(' · Digital PDF')) { const cat=key.split(' · ')[0]; out=(dictionary[cat]||cat)+' · Digitales PDF'; }
-  if(key.startsWith('Pflegewort des Tages · ')) {const cat=key.split(' · ')[1];out='Pflegewort des Tages · '+(dictionary[cat]||cat);}
-  if(/^€\d+\.\d{2}$/.test(key)) out=key.slice(1).replace('.',',')+' €';
-  return s.replace(key,out);
+// Replaces exact English strings already on the page. It does not call a translation service.
+let language = 'en';
+try {
+  if (localStorage.getItem('serenity-language') === 'de') language = 'de';
+} catch {}
+
+const root = document.documentElement;
+const originals = new WeakMap();
+const attrOriginals = new WeakMap();
+
+const t = text => {
+  const key = text.trim();
+  if (Object.hasOwn(dictionary, key)) return text.replace(key, dictionary[key]);
+
+  let out = key;
+  out = out
+    .replace(/^([0-9]+) planned study materials$/, '$1 geplante Lernmaterialien')
+    .replace(/^([0-9]+) terms found$/, '$1 Begriffe gefunden')
+    .replace(/^([0-9]+) nursing chapters found$/, '$1 Pflegekapitel gefunden')
+    .replace(/^([0-9]+) chapters found$/, '$1 Kapitel gefunden')
+    .replace(/^([0-9]+) chapters planned$/, '$1 geplante Kapitel')
+    .replace(/^\/ Step ([0-9]+) of 5$/, '/ Schritt $1 von 5')
+    .replace(/^STEP (\d+) · /, 'SCHRITT $1 · ')
+    .replace(/^SERENITY STUDY SERIES \//, 'SERENITY-LERNREIHE /');
+
+  if (key.endsWith(' · Digital PDF')) {
+    const category = key.split(' · ')[0];
+    out = (dictionary[category] || category) + ' · Digitales PDF';
+  }
+  if (key.startsWith('Pflegewort des Tages · ')) {
+    const category = key.split(' · ')[1];
+    out = 'Pflegewort des Tages · ' + (dictionary[category] || category);
+  }
+  if (/^€\d+\.\d{2}$/.test(key)) out = key.slice(1).replace('.', ',') + ' €';
+  return text.replace(key, out);
 };
 window.serenityTranslate = t;
-function textNode(node){
-  const prior=originals.get(node);
-  const original=prior&&node.nodeValue===prior.translated?prior.original:node.nodeValue;
-  if(!original.trim()) return;
-  const translated=t(original);
-  if(language==='de'&&original!==translated){originals.set(node,{original,translated});if(node.nodeValue!==translated)node.nodeValue=translated;}
-  else {if(node.nodeValue!==original)node.nodeValue=original; originals.delete(node);}
+
+function textNode(node) {
+  const prior = originals.get(node);
+  const original = prior && node.nodeValue === prior.translated ? prior.original : node.nodeValue;
+  if (!original.trim()) return;
+  const translated = t(original);
+  if (language === 'de' && original !== translated) {
+    originals.set(node, { original, translated });
+    if (node.nodeValue !== translated) node.nodeValue = translated;
+  } else {
+    if (node.nodeValue !== original) node.nodeValue = original;
+    originals.delete(node);
+  }
 }
-function scan(element){
-  if(!element) return;
-  element.querySelectorAll('option:not([value])').forEach(o=>{o.value=o.textContent;});
-  const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT,{acceptNode(n){return n.parentElement?.closest('script,style,svg,.language-switch,code,pre,.word-answer strong,.term p:not(.eyebrow)')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
-  let n; while(n=walker.nextNode())textNode(n);
-  element.querySelectorAll('[placeholder],[aria-label]').forEach(el=>{
-    if(el.closest('.language-switch'))return;
-    const records=attrOriginals.get(el)||{};
-    for(const attr of ['placeholder','aria-label']){if(!el.hasAttribute(attr))continue;const current=el.getAttribute(attr);const prev=records[attr];const original=prev&&current===prev.translated?prev.original:current;const translated=t(original);if(language==='de'&&translated!==original){records[attr]={original,translated};if(current!==translated)el.setAttribute(attr,translated);}else{if(current!==original)el.setAttribute(attr,original);delete records[attr];}}
-    attrOriginals.set(el,records);
+
+function scan(element) {
+  if (!element) return;
+  element.querySelectorAll('option:not([value])').forEach(option => {
+    option.value = option.textContent;
+  });
+
+  const skip = 'script,style,svg,.language-switch,code,pre,.word-answer strong,.term p:not(.eyebrow)';
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      return node.parentElement?.closest(skip) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  let node;
+  while (node = walker.nextNode()) textNode(node);
+
+  element.querySelectorAll('[placeholder],[aria-label]').forEach(el => {
+    if (el.closest('.language-switch')) return;
+    const records = attrOriginals.get(el) || {};
+    for (const attr of ['placeholder', 'aria-label']) {
+      if (!el.hasAttribute(attr)) continue;
+      const current = el.getAttribute(attr);
+      const prev = records[attr];
+      const original = prev && current === prev.translated ? prev.original : current;
+      const translated = t(original);
+      if (language === 'de' && translated !== original) {
+        records[attr] = { original, translated };
+        if (current !== translated) el.setAttribute(attr, translated);
+      } else {
+        if (current !== original) el.setAttribute(attr, original);
+        delete records[attr];
+      }
+    }
+    attrOriginals.set(el, records);
   });
 }
-let queued=false;
-const observer=new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;applyText();});}});
-function applyText(){
- observer.disconnect();
- scan(document.body);
- // The public prototype has not been fully translated; keep that visible.
- const note=document.querySelector('#language-note');
- if(note)note.hidden=language!=='de';
- observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','placeholder']});
+
+let queued = false;
+const observer = new MutationObserver(() => {
+  if (queued) return;
+  queued = true;
+  queueMicrotask(() => {
+    queued = false;
+    applyText();
+  });
+});
+
+function applyText() {
+  observer.disconnect();
+  scan(document.body);
+  // The public prototype has not been fully translated; keep that visible.
+  const note = document.querySelector('#language-note');
+  if (note) note.hidden = language !== 'de';
+  observer.observe(document.body, {
+    subtree: true,
+    childList: true,
+    characterData: true,
+    attributes: true,
+    attributeFilter: ['aria-label', 'placeholder']
+  });
 }
-function setLanguage(next){
- language=next;root.lang=next;
- for(const button of document.querySelectorAll('[data-language]'))button.setAttribute('aria-pressed',String(button.dataset.language===next));
- try{localStorage.setItem('serenity-language',next);}catch{}
- applyText();
+
+function setLanguage(next) {
+  language = next;
+  root.lang = next;
+  for (const button of document.querySelectorAll('[data-language]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.language === next));
+  }
+  try { localStorage.setItem('serenity-language', next); } catch {}
+  applyText();
 }
-for(const button of document.querySelectorAll('[data-language]'))button.addEventListener('click',()=>setLanguage(button.dataset.language));
+
+for (const button of document.querySelectorAll('[data-language]')) {
+  button.addEventListener('click', () => setLanguage(button.dataset.language));
+}
 setLanguage(language);
 })();
