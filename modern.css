@@ -154,3 +154,85 @@ body { background:var(--paper); color:var(--ink); font:400 15px/1.7 var(--sans);
 @media(min-width:1121px){.site-header .header-inner{gap:12px;}.site-header #main-nav{gap:12px;}.site-header .header-actions{gap:10px;}.language-switch{margin-left:0;}.site-header .nav-trigger{font-size:12px;}}
 @media(max-width:1120px){.language-switch{order:0;margin-left:auto;}.theme-toggle{margin-left:0;order:0;}.site-header .menu-toggle{margin-left:0;}.site-header .header-inner{flex-wrap:nowrap;gap:8px;}.site-header .wordmark{flex-shrink:0;}}
 @media(max-width:400px){.site-header .header-inner{padding-inline:7px;gap:4px;}.site-header .wordmark{font-size:25px;}.language-switch{gap:0;}.language-switch button{min-width:29px;font-size:12px;}.site-header .menu-toggle{min-width:55px;padding:5px;font-size:12px;}.theme-toggle{min-width:36px;padding:5px;}}
+
+
+/* Editorial homepage hero — a dark, atmospheric opening in either site theme. */
+.serenity-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 87% 17%,#26302a 0%,#111713 26%,#090c0a 52%,#070807 78%);color:#f5f3ed;border-bottom:1px solid #252b25}
+.serenity-hero::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(154deg,transparent 58%,#8caa9610 59%,#c0d0bf16 60%,transparent 63%);filter:blur(16px)}
+.serenity-hero-inner{min-height:clamp(580px,78vh,810px);display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:12px;padding-block:64px}
+.serenity-hero-copy{position:relative;z-index:1;max-width:680px}
+.serenity-hero-kicker{font-size:10px;font-weight:600;letter-spacing:.18em;color:#a8b7a7;margin:0 0 25px}
+.serenity-hero h1{font:400 clamp(54px,6.45vw,98px)/.99 var(--serif);letter-spacing:-.055em;margin:0 0 27px;max-width:690px;color:#f5f3ed;text-wrap:balance}
+.serenity-hero-lead{font-size:clamp(15px,1.35vw,19px);line-height:1.65;color:#b5bdb5;max-width:520px;margin:0 0 30px}
+.serenity-hero-actions{display:flex;align-items:center;gap:23px;flex-wrap:wrap}
+.serenity-hero .serenity-hero-primary{background:#e8eee5;color:#18251b;border:1px solid #e8eee5;border-radius:11px;padding:13px 20px;box-shadow:0 0 24px #a0bb9812;min-height:48px}
+.serenity-hero .serenity-hero-primary:hover{background:#fff;border-color:#fff;color:#18251b}
+.serenity-hero-secondary{color:#c6ccc4;font-size:14px;min-height:48px;display:inline-flex;align-items:center;gap:10px}
+.serenity-hero-secondary:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+.serenity-hero a:focus-visible{outline:2px solid #d5e6ca;outline-offset:5px}
+.serenity-hero-art{position:relative;display:grid;place-items:center;min-width:0;pointer-events:none}
+.serenity-hero-art svg{display:block;width:118%;max-width:760px;height:auto;overflow:visible;margin-left:-6%;filter:drop-shadow(0 0 35px #a3c4a314)}
+@media(max-width:900px){.serenity-hero-inner{min-height:580px;gap:0;grid-template-columns:1.12fr .88fr}.serenity-hero h1{font-size:clamp(48px,7vw,68px)}.serenity-hero-art svg{width:128%}}
+@media(max-width:680px){.serenity-hero-inner{min-height:0;grid-template-columns:1fr;padding-block:50px 12px;gap:0}.serenity-hero h1{font-size:clamp(45px,10.5vw,68px);text-wrap:initial;margin-bottom:20px}.serenity-hero-kicker{margin-bottom:19px;font-size:9px}.serenity-hero-lead{margin-bottom:22px}.serenity-hero-actions{gap:14px}.serenity-hero-art svg{width:min(104%,440px);margin:-8px 0 0}.serenity-hero-art{overflow:visible}}
+@media(max-width:350px){.serenity-hero h1{font-size:42px}.serenity-hero-actions{gap:8px}}
+
+
+/* Nursing outlook: editorial figures, human-centred care and primary-source links. */
+.nursing-outlook{padding:76px 0 64px;border-bottom:1px solid var(--line)}
+.outlook-intro{max-width:780px;margin-bottom:32px}
+.nursing-outlook h2{font:400 clamp(38px,5vw,65px)/1.07 var(--serif);letter-spacing:-.045em;margin:0 0 18px}
+.outlook-intro>p:last-child{font-size:17px;color:var(--muted);max-width:650px;margin:0}
+.outlook-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.outlook-stat{padding:26px 20px;min-width:0;border-right:1px solid var(--line)}
+.outlook-stat:last-child{border-right:0}
+.outlook-stat .eyebrow{letter-spacing:.11em}
+.outlook-number{display:block;color:var(--primary);font:400 clamp(29px,3.8vw,52px)/1.05 var(--serif);letter-spacing:-.05em;white-space:nowrap;margin:15px 0}
+.outlook-stat>p:last-child{font-size:13px;color:var(--muted);margin:0;line-height:1.55}
+.outlook-human{margin-top:24px;padding:clamp(23px,4vw,48px);display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:32px;border-radius:16px;background:#111b16;color:#f0f3eb}
+.outlook-human .eyebrow{color:#a7b9aa}
+.outlook-human h3{font:400 clamp(30px,3.7vw,47px)/1.1 var(--serif);letter-spacing:-.035em;margin:0 0 18px}
+.outlook-human p:not(.eyebrow){color:#c3d0c4;max-width:690px;line-height:1.7}
+.outlook-human .outlook-caveat{font-size:12px}
+.outlook-human .button{margin-top:8px;background:#e8eee5;color:#18251b;border-color:#e8eee5}
+.outlook-human .button:hover{background:#fff;color:#18251b}
+.outlook-ecg{color:#a2c2a4;min-width:0;text-align:center}
+.outlook-ecg svg{width:100%;height:auto;display:block}
+.outlook-ecg .ecg-grid{stroke:#344e3a;stroke-width:.7;fill:none;opacity:.65}
+.outlook-ecg .ecg-trace{stroke:#b6dfba;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 6px #9cdda5)}
+.outlook-ecg span{font-size:10px;letter-spacing:.2em}
+.outlook-sources{font-size:12px;color:var(--muted);max-width:1000px;padding-top:20px}
+.outlook-sources p{margin:4px 0 8px}
+.outlook-source-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.outlook-source-links a{text-decoration:underline;text-underline-offset:4px;color:var(--primary)}
+.serenity-hero-art svg{width:126%;max-width:820px}
+@media(max-width:900px){.outlook-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.outlook-stat:nth-child(2){border-right:0}.outlook-stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.serenity-hero-art svg{width:130%}}
+@media(max-width:680px){.nursing-outlook{padding:42px 0}.outlook-stat{padding:19px 13px}.outlook-stat .eyebrow{font-size:9px}.outlook-number{font-size:clamp(26px,7vw,40px)}.outlook-human{grid-template-columns:1fr;gap:20px}.outlook-ecg{max-width:340px;width:100%;margin:auto}.serenity-hero-art svg{width:min(112%,480px)}}
+
+/* V8 audience navigation and premium publishing collection. */
+.site-header .nav-dropdown{min-width:265px}
+.audience-label{margin:8px 14px 6px;color:var(--muted);font-size:10px;letter-spacing:.13em;font-weight:600}
+.employer-section{padding:70px 0;border-top:1px solid var(--line)}
+.employer-head{display:grid;grid-template-columns:1.15fr .85fr;align-items:end;gap:40px;margin-bottom:28px}
+.employer-head h2{font:400 clamp(36px,5vw,62px)/1.08 var(--serif);letter-spacing:-.04em;margin:0}
+.employer-head>p{color:var(--muted);margin:0}
+.employer-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.employer-services article{padding:25px;border-right:1px solid var(--line);min-width:0}
+.employer-services article:last-child{border-right:0}
+.employer-services article>span{font:italic 28px var(--serif);color:var(--primary)}
+.employer-services h3{font:400 25px/1.2 var(--serif);margin:14px 0 8px}
+.employer-services p{color:var(--muted);font-size:14px;margin:0}
+.employer-pilot{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:24px;padding:clamp(24px,4vw,44px);border-radius:14px;background:#111b16;color:#f0f3eb}
+.employer-pilot h3{font:400 36px/1.1 var(--serif);margin:0 0 14px}
+.employer-pilot p,.employer-pilot small{color:#c3d0c4}
+.employer-pilot .button{background:#e8eee5;color:#18251b;border-color:#e8eee5;flex-shrink:0}
+.employer-dialog{width:min(540px,calc(100% - 32px));border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:26px}
+.employer-dialog::backdrop{background:#0009}
+.employer-dialog textarea{display:block;width:100%;margin:16px 0;padding:12px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit;resize:vertical}
+.dialog-close{float:right;border:0;background:transparent;color:var(--ink);font-size:24px;cursor:pointer}
+.study-card .premium-book,.study-detail .premium-book{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:15px;aspect-ratio:3/4;max-width:290px;width:75%;min-height:0;margin:20px auto 28px;padding:22px 18px 22px 25px;color:var(--book-ink);background:linear-gradient(90deg,#0003 0%,transparent 5%,#fff2 6%,transparent 8%),var(--book-bg);border-radius:3px 6px 6px 3px;border:1px solid #0002;box-shadow:6px 4px 0 #e7e2d4,9px 5px 0 #a6a99b,12px 12px 25px #0003;overflow:hidden}
+.premium-book:before{content:"";position:absolute;inset:10px 9px 10px 14px;border:1px solid currentColor;opacity:.3;pointer-events:none}
+.study-card .premium-book strong,.study-detail .premium-book strong{font:400 clamp(24px,3vw,38px)/1.02 var(--serif);letter-spacing:-.035em;color:inherit;text-align:left;max-width:100%}
+.premium-book .study-series,.premium-book>span:last-child{font-size:9px;letter-spacing:.12em;color:inherit;display:block;text-align:left}
+.premium-book>span:last-child em{display:block;margin-top:7px;letter-spacing:0;font:italic 15px var(--serif)}
+.study-card .premium-book svg,.study-detail .premium-book svg{width:55%;height:auto;max-height:37%;align-self:center;fill:none;stroke:currentColor;stroke-width:1.2;opacity:.9}
+@media(max-width:720px){.employer-head,.employer-services{grid-template-columns:1fr;gap:12px}.employer-services article{border-right:0;border-bottom:1px solid var(--line)}.employer-services article:last-child{border-bottom:0}.employer-pilot{flex-direction:column;align-items:flex-start}.study-card .premium-book{max-width:250px;aspect-ratio:3/4}.site-header .nav-dropdown{min-width:0}}

@@ -1,0 +1,60 @@
+/* Serenity Passport — inherits the site's editorial palette and dark mode. */
+.passport-page{padding-bottom:64px}
+.passport-overview{padding:clamp(20px,4vw,36px);background:var(--powder);border:1px solid var(--line);border-radius:18px}
+.passport-overview-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.passport-overview h2,.passport-stage h2{font:normal 30px/1.15 var(--serif);margin:0 0 8px;letter-spacing:-.6px}
+.passport-summary{color:var(--muted);font-size:13px;margin:6px 0 14px}
+.passport-percent{font:normal clamp(38px,7vw,68px)/1 var(--serif);color:var(--primary)}
+.passport-page progress{width:100%;height:9px;display:block;appearance:none;border:0;border-radius:20px;overflow:hidden;background:var(--subtle);accent-color:var(--primary)}
+.passport-page progress::-webkit-progress-bar{background:var(--subtle);border-radius:20px}
+.passport-page progress::-webkit-progress-value{background:var(--primary);border-radius:20px}
+.passport-page progress::-moz-progress-bar{background:var(--primary);border-radius:20px}
+.passport-next{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;font-size:14px}
+.passport-next [hidden]{display:none}
+.passport-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.passport-stage{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.passport-stage.is-complete{border-color:var(--scrub)}
+.passport-stage header{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:start;gap:12px}
+.passport-stamp{display:grid;place-items:center;width:40px;height:40px;border:1px dashed var(--scrub);border-radius:50%;font:italic 20px var(--serif);color:var(--primary)}
+.passport-stage h2{font-size:24px;margin:2px 0 5px}
+.passport-stage header p{font-size:13px;color:var(--muted);margin:0}
+.passport-stage-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.passport-stage-meter{margin:18px 0 8px}
+.passport-stage-meter progress{height:5px}
+.passport-tasks{flex:1}
+.passport-task{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}
+.passport-task label{font-size:13px;line-height:1.45}
+.passport-task select{width:100%;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
+.passport-task select[data-status="done"]{background:var(--powder);color:var(--primary);border-color:var(--scrub)}
+.passport-stage>a{align-self:flex-start;margin-top:14px}
+.passport-storage{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--muted);font-size:13px}
+.passport-storage p{margin:0}
+@media(max-width:850px){.passport-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.passport-stage{padding:16px}.passport-task{grid-template-columns:1fr;gap:5px}.passport-task select{font-size:16px}.passport-next,.passport-storage{align-items:flex-start;flex-direction:column}.passport-overview h2{font-size:26px}}
+
+/* Quiet accordion: only the selected stage exposes its tasks. */
+.passport-page{max-width:760px;margin:0 auto;padding:56px 0}
+.passport-page .page-head{padding:0 0 22px}
+.passport-title{font:400 clamp(36px,5vw,60px)/1.1 var(--serif);letter-spacing:-.04em;margin:0}
+.passport-overview{padding:20px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.passport-percent{font-size:42px}
+.passport-next{font-size:12px;margin-top:13px}
+.passport-next .button{padding:5px 12px}
+.passport-grid{display:block;margin:10px 0}
+.passport-stage{display:block;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;background:transparent}
+.passport-stage summary{display:grid;grid-template-columns:36px 1fr auto 16px;align-items:center;gap:12px;cursor:pointer;padding:15px 3px;list-style:none}
+.passport-stage summary::-webkit-details-marker{display:none}
+.passport-stage-title{font-size:15px;font-weight:550}
+.passport-stamp{border:0;width:auto;height:auto;font-size:19px}
+.passport-chevron{color:var(--muted);font-size:18px}
+.passport-stage[open] .passport-chevron{transform:rotate(180deg)}
+.passport-stage .passport-tasks{padding:0 12px 6px 48px}
+.passport-task{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border:0}
+.passport-task label{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px}
+.passport-task input{width:18px;height:18px;flex-shrink:0;accent-color:var(--primary)}
+.passport-task[data-status="done"] label span{text-decoration:line-through;color:var(--muted)}
+.passport-task[data-status="na"] label{opacity:.55}
+.passport-skip{border:0;background:transparent;color:var(--muted);font-size:11px;cursor:pointer;text-decoration:underline;min-height:32px;white-space:nowrap}
+.passport-stage>a{margin:0 0 13px 48px}
+.passport-page .notice{font-size:12px;background:transparent;border:0;padding:0}
+@media(max-width:480px){.passport-stage .passport-tasks{padding-left:12px}.passport-stage>a{margin-left:12px}.passport-overview{padding:12px 0}.passport-stage summary{gap:7px;grid-template-columns:28px 1fr auto 14px}}
