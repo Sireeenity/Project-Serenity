@@ -2,6 +2,11 @@
 (() => {
 'use strict';
 const dictionary = {
+  "NURSING WITHOUT BORDERS · GERMANY EDITION": "PFLEGE OHNE GRENZEN · DEUTSCHLAND-AUSGABE",
+  "Build your nursing career beyond borders.": "Starte deine Pflegekarriere über Grenzen hinweg.",
+  "Master medical German, navigate professional recognition and prepare for your nursing career in Germany — all in one place.": "Lerne Pflegedeutsch, finde deinen Weg zur Anerkennung und bereite dich auf deine Pflegekarriere in Deutschland vor – alles an einem Ort.",
+  "Start your journey": "Starte deinen Weg",
+  "Explore Serenity": "Serenity entdecken",
   "Serenity Passport": "Serenity Passport",
   "Track your nursing journey": "Verfolge deinen Weg in die Pflege",
   "Start your Serenity Passport ↗": "Starte deinen Serenity Passport ↗",
