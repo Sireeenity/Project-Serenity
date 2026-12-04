@@ -31,9 +31,9 @@
   };
   const choices=[['todo','To do'],['done','Completed'],['na','Not applicable']];
   function stageMarkup(s,i){
-    return `<article class="passport-stage" data-stage="${s.id}"><header><span class="passport-stamp" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><h2>${s.title}</h2><p>${s.desc}</p></div><strong class="passport-stage-count" aria-label="Stage progress"></strong></header><div class="passport-stage-meter"><progress max="100" value="0" aria-label="Stage progress"></progress></div><div class="passport-tasks">${s.tasks.map(([id,label])=>`<div class="passport-task"><label for="passport-${id}">${label}</label><select id="passport-${id}" data-task="${id}">${choices.map(([v,t])=>`<option value="${v}"${value(id)===v?' selected':''}>${t}</option>`).join('')}</select></div>`).join('')}</div><a class="text-link" href="${s.href}">${s.link} ↗</a></article>`;
+    return `<details class="passport-stage" data-stage="${s.id}"><summary><span class="passport-stamp" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="passport-stage-title">${s.title}</span><strong class="passport-stage-count" aria-label="Stage progress"></strong><span class="passport-chevron" aria-hidden="true">⌄</span></summary><div class="passport-tasks">${s.tasks.map(([id,label])=>`<div class="passport-task"><label><input type="checkbox" data-task="${id}" ${value(id)==='done'?'checked':''}> <span>${label}</span></label><button type="button" class="passport-skip" data-skip="${id}">N/A</button></div>`).join('')}</div><a class="text-link" href="${s.href}">${s.link} ↗</a></details>`;
   }
-  window.serenityPassportPage=()=>`<div class="shell passport-page" id="serenity-passport"><div class="page-head"><p class="eyebrow">SERENITY / MY NURSING JOURNEY</p><h1>My Serenity Passport.</h1><p>Your journey from international nurse to life on the German ward. Track your own milestones, one step at a time.</p></div><section class="passport-overview" aria-labelledby="passport-overview-title"><div class="passport-overview-top"><div><p class="eyebrow">MY JOURNEY</p><h2 id="passport-overview-title">Your preparation progress</h2><p class="passport-summary" aria-live="polite"><strong id="passport-done">0</strong> <span>completed</span> · <strong id="passport-remaining">0</strong> <span>remaining</span> · <strong id="passport-excluded">0</strong> <span>not applicable</span></p></div><div class="passport-percent" id="passport-percent" aria-hidden="true">0%</div></div><progress id="passport-total" max="100" value="0" aria-label="Overall progress"></progress><div class="passport-next"><span><strong>Suggested next step:</strong> <span id="passport-next"></span></span><a id="passport-next-link" class="button secondary small" href="#/anerkennung">Open guide ↗</a></div></section><p class="notice">This is a personal, self-reported preparation tracker, not an official passport, qualification assessment or proof of clinical competence. Requirements and the order of steps vary. Mark a task not applicable only if it does not apply to your individual pathway.</p><div class="passport-grid">${stages.map(stageMarkup).join('')}</div><div class="passport-storage"><div><p id="passport-storage-status" role="status"></p><small>No account, identity documents or hospital access. Clearing browser data removes saved progress.</small></div><button type="button" class="button secondary small" id="passport-reset">Reset progress</button></div><p><a class="text-link" href="#/anerkennung">View the full roadmap ↗</a></p></div>`;
+  window.serenityPassportPage=()=>`<div class="passport-page" id="serenity-passport"><div class="page-head"><p class="eyebrow">SERENITY / MY NURSING JOURNEY</p><h2 class="passport-title">My Serenity Passport.</h2><p>Small steps. A new beginning.</p></div><section class="passport-overview" aria-labelledby="passport-overview-title"><div class="passport-overview-top"><div><p class="eyebrow" id="passport-overview-title">YOUR PROGRESS</p><p class="passport-summary" aria-live="polite"><strong id="passport-done">0</strong> <span>completed</span> · <strong id="passport-remaining">0</strong> <span>remaining</span> · <strong id="passport-excluded">0</strong> <span>not applicable</span></p></div><div class="passport-percent" id="passport-percent" aria-hidden="true">0%</div></div><progress id="passport-total" max="100" value="0" aria-label="Overall progress"></progress><div class="passport-next"><span><strong>Suggested next step:</strong> <span id="passport-next"></span></span><a id="passport-next-link" class="button secondary small" href="#/anerkennung">Open guide ↗</a></div></section><p class="notice">Personal checklist, not an official qualification or clinical assessment. Requirements vary.</p><div class="passport-grid">${stages.map(stageMarkup).join('')}</div><div class="passport-storage"><div><p id="passport-storage-status" role="status"></p><small>No account, identity documents or hospital access. Clearing browser data removes saved progress.</small></div><button type="button" class="button secondary small" id="passport-reset">Reset progress</button></div><p><a class="text-link" href="#/anerkennung">View the full roadmap ↗</a></p></div>`;
   function refresh(root){
     const total=stats(ids);
     root.querySelector('#passport-done').textContent=total.done;
@@ -44,9 +44,8 @@
     for(const s of stages){
       const a=stats(s.tasks.map(t=>t[0])), card=root.querySelector('[data-stage="'+s.id+'"]');
       card.querySelector('.passport-stage-count').textContent=a.applicable?a.done+'/'+a.applicable:'—';
-      card.querySelector('progress').value=a.pct;
       card.classList.toggle('is-complete',a.applicable>0&&a.done===a.applicable);
-      card.querySelectorAll('select').forEach(el=>{el.value=value(el.dataset.task);el.dataset.status=el.value;});
+      card.querySelectorAll('input[data-task]').forEach(el=>{const v=value(el.dataset.task);el.checked=v==='done';el.disabled=v==='na';el.closest('.passport-task').dataset.status=v;const b=el.closest('.passport-task').querySelector('[data-skip]');b.textContent=v==='na'?'Undo skip':'N/A';b.setAttribute('aria-pressed',String(v==='na'));});
     }
     const next=stages.find(s=>s.tasks.some(t=>value(t[0])==='todo'));
     const nextLabel=next?.tasks.find(t=>value(t[0])==='todo')?.[1];
@@ -62,10 +61,12 @@
     refresh(root);
     root.addEventListener('change',e=>{
       const id=e.target.dataset.task;
-      if(!ids.includes(id)||!valid.includes(e.target.value))return;
-      state[id]=e.target.value;
+      if(!ids.includes(id))return;
+      state[id]=e.target.checked?'done':'todo';
       save();refresh(root);
     });
+    root.addEventListener('click',e=>{const b=e.target.closest('[data-skip]');if(!b||!ids.includes(b.dataset.skip))return;const id=b.dataset.skip;state[id]=value(id)==='na'?'todo':'na';save();refresh(root);});
+    root.addEventListener('toggle',e=>{if(e.target.matches('details.passport-stage')&&e.target.open)root.querySelectorAll('details.passport-stage[open]').forEach(d=>{if(d!==e.target)d.open=false;});},true);
     root.querySelector('#passport-reset').addEventListener('click',()=>{
       if(!window.confirm(document.documentElement.lang==='de'?'Möchtest du deinen gesamten Fortschritt zurücksetzen?':'Reset all your saved Passport progress?'))return;
       state={};save();refresh(root);
