@@ -154,3 +154,24 @@ body { background:var(--paper); color:var(--ink); font:400 15px/1.7 var(--sans);
 @media(min-width:1121px){.site-header .header-inner{gap:12px;}.site-header #main-nav{gap:12px;}.site-header .header-actions{gap:10px;}.language-switch{margin-left:0;}.site-header .nav-trigger{font-size:12px;}}
 @media(max-width:1120px){.language-switch{order:0;margin-left:auto;}.theme-toggle{margin-left:0;order:0;}.site-header .menu-toggle{margin-left:0;}.site-header .header-inner{flex-wrap:nowrap;gap:8px;}.site-header .wordmark{flex-shrink:0;}}
 @media(max-width:400px){.site-header .header-inner{padding-inline:7px;gap:4px;}.site-header .wordmark{font-size:25px;}.language-switch{gap:0;}.language-switch button{min-width:29px;font-size:12px;}.site-header .menu-toggle{min-width:55px;padding:5px;font-size:12px;}.theme-toggle{min-width:36px;padding:5px;}}
+
+
+/* Editorial homepage hero — a dark, atmospheric opening in either site theme. */
+.serenity-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 87% 17%,#26302a 0%,#111713 26%,#090c0a 52%,#070807 78%);color:#f5f3ed;border-bottom:1px solid #252b25}
+.serenity-hero::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(154deg,transparent 58%,#8caa9610 59%,#c0d0bf16 60%,transparent 63%);filter:blur(16px)}
+.serenity-hero-inner{min-height:clamp(580px,78vh,810px);display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:12px;padding-block:64px}
+.serenity-hero-copy{position:relative;z-index:1;max-width:680px}
+.serenity-hero-kicker{font-size:10px;font-weight:600;letter-spacing:.18em;color:#a8b7a7;margin:0 0 25px}
+.serenity-hero h1{font:400 clamp(54px,6.45vw,98px)/.99 var(--serif);letter-spacing:-.055em;margin:0 0 27px;max-width:690px;color:#f5f3ed;text-wrap:balance}
+.serenity-hero-lead{font-size:clamp(15px,1.35vw,19px);line-height:1.65;color:#b5bdb5;max-width:520px;margin:0 0 30px}
+.serenity-hero-actions{display:flex;align-items:center;gap:23px;flex-wrap:wrap}
+.serenity-hero .serenity-hero-primary{background:#e8eee5;color:#18251b;border:1px solid #e8eee5;border-radius:11px;padding:13px 20px;box-shadow:0 0 24px #a0bb9812;min-height:48px}
+.serenity-hero .serenity-hero-primary:hover{background:#fff;border-color:#fff;color:#18251b}
+.serenity-hero-secondary{color:#c6ccc4;font-size:14px;min-height:48px;display:inline-flex;align-items:center;gap:10px}
+.serenity-hero-secondary:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+.serenity-hero a:focus-visible{outline:2px solid #d5e6ca;outline-offset:5px}
+.serenity-hero-art{position:relative;display:grid;place-items:center;min-width:0;pointer-events:none}
+.serenity-hero-art svg{display:block;width:118%;max-width:760px;height:auto;overflow:visible;margin-left:-6%;filter:drop-shadow(0 0 35px #a3c4a314)}
+@media(max-width:900px){.serenity-hero-inner{min-height:580px;gap:0;grid-template-columns:1.12fr .88fr}.serenity-hero h1{font-size:clamp(48px,7vw,68px)}.serenity-hero-art svg{width:128%}}
+@media(max-width:680px){.serenity-hero-inner{min-height:0;grid-template-columns:1fr;padding-block:50px 12px;gap:0}.serenity-hero h1{font-size:clamp(45px,10.5vw,68px);text-wrap:initial;margin-bottom:20px}.serenity-hero-kicker{margin-bottom:19px;font-size:9px}.serenity-hero-lead{margin-bottom:22px}.serenity-hero-actions{gap:14px}.serenity-hero-art svg{width:min(104%,440px);margin:-8px 0 0}.serenity-hero-art{overflow:visible}}
+@media(max-width:350px){.serenity-hero h1{font-size:42px}.serenity-hero-actions{gap:8px}}
