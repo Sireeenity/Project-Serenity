@@ -31,3 +31,30 @@
 .passport-storage p{margin:0}
 @media(max-width:850px){.passport-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.passport-stage{padding:16px}.passport-task{grid-template-columns:1fr;gap:5px}.passport-task select{font-size:16px}.passport-next,.passport-storage{align-items:flex-start;flex-direction:column}.passport-overview h2{font-size:26px}}
+
+/* Quiet accordion: only the selected stage exposes its tasks. */
+.passport-page{max-width:760px;margin:0 auto;padding:56px 0}
+.passport-page .page-head{padding:0 0 22px}
+.passport-title{font:400 clamp(36px,5vw,60px)/1.1 var(--serif);letter-spacing:-.04em;margin:0}
+.passport-overview{padding:20px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.passport-percent{font-size:42px}
+.passport-next{font-size:12px;margin-top:13px}
+.passport-next .button{padding:5px 12px}
+.passport-grid{display:block;margin:10px 0}
+.passport-stage{display:block;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;background:transparent}
+.passport-stage summary{display:grid;grid-template-columns:36px 1fr auto 16px;align-items:center;gap:12px;cursor:pointer;padding:15px 3px;list-style:none}
+.passport-stage summary::-webkit-details-marker{display:none}
+.passport-stage-title{font-size:15px;font-weight:550}
+.passport-stamp{border:0;width:auto;height:auto;font-size:19px}
+.passport-chevron{color:var(--muted);font-size:18px}
+.passport-stage[open] .passport-chevron{transform:rotate(180deg)}
+.passport-stage .passport-tasks{padding:0 12px 6px 48px}
+.passport-task{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border:0}
+.passport-task label{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px}
+.passport-task input{width:18px;height:18px;flex-shrink:0;accent-color:var(--primary)}
+.passport-task[data-status="done"] label span{text-decoration:line-through;color:var(--muted)}
+.passport-task[data-status="na"] label{opacity:.55}
+.passport-skip{border:0;background:transparent;color:var(--muted);font-size:11px;cursor:pointer;text-decoration:underline;min-height:32px;white-space:nowrap}
+.passport-stage>a{margin:0 0 13px 48px}
+.passport-page .notice{font-size:12px;background:transparent;border:0;padding:0}
+@media(max-width:480px){.passport-stage .passport-tasks{padding-left:12px}.passport-stage>a{margin-left:12px}.passport-overview{padding:12px 0}.passport-stage summary{gap:7px;grid-template-columns:28px 1fr auto 14px}}
